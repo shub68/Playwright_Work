@@ -21,7 +21,7 @@ public class VideoRecording {
 		Playwright ply = Playwright.create();
 		Browser browser = ply.chromium().launch(new BrowserType.LaunchOptions().setHeadless(false));
 		BrowserContext context = browser
-				.newContext(new NewContextOptions().setRecordVideoDir(videpath).setRecordVideoSize(100, 800).setIgnoreHTTPSErrors(true));
+				.newContext(new Browser.NewContextOptions().setRecordVideoDir(videpath).setRecordVideoSize(100, 800).setIgnoreHTTPSErrors(true));
 		Page page = context.newPage();
 		page.navigate("https://www.facebook.com");
 		context.close();
