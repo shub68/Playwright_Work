@@ -1,6 +1,8 @@
 package RestAssured;
 
 import io.restassured.RestAssured;
+import io.restassured.response.Response;
+
 import static io.restassured.RestAssured.*;
 
 import java.util.ArrayList;
@@ -32,9 +34,11 @@ public class SerilizationTest {
 		l.setLng(33.427362);
 		place.setLocation(l);
 		
-		given().queryParam("key", "qaclick123").body(place)
+		String res=given().queryParam("key", "qaclick123").body(place)
 		.when().post("/maps/api/place/add/json")
-		.then().assertThat().statusCode(200).extract().response();
+		.then().assertThat().statusCode(200).extract().response().asString();
+		
+		System.out.println(res);
 	}
 
 }
